@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geologia — Mineral & Batuan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone: #2C2416;
+    --amber: #B87333;
+    --amber-light: #D4956A;
+    --cream: #F5EFE0;
+    --cream-dark: #E8DFC8;
+    --earth: #6B4C2A;
+    --slate: #3D4A5C;
+    --crystal: #7BAFC0;
+    --obsidian: #1A1A1F;
+    --granite: #8C8C8C;
+    --text: #2C2416;
+    --text-muted: #6B5C3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(245, 239, 224, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184, 115, 51, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--stone);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--stone);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--stone);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--amber); }
+  .btn-ghost::after { content: '→'; font-size: 1.1em; }
+
+  .hero-right {
+    position: relative;
+    background: var(--stone);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .crystal-viz {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--stone);
+    color: var(--cream);
+    padding: 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding-right: 2rem;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--amber-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245, 239, 224, 0.5);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 620px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* MINERAL GRID */
+  .mineral-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mineral-card {
+    background: white;
+    border: 1px solid rgba(184, 115, 51, 0.15);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .mineral-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(44, 36, 22, 0.12);
+  }
+
+  .mineral-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--card-accent, var(--amber));
+  }
+
+  .mineral-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--card-bg, #FFF3E0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.6rem;
+  }
+
+  .mineral-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 0.3rem;
+  }
+
+  .mineral-formula {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+
+  .mineral-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .mineral-props {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .prop-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    background: var(--cream);
+    color: var(--text-muted);
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* BATUAN SECTION */
+  .batuan-section {
+    background: var(--stone);
+    color: var(--cream);
+  }
+
+  .batuan-section .section-title { color: var(--cream); }
+  .batuan-section .section-intro { color: rgba(245,239,224,0.65); }
+  .batuan-section .section-tag { color: var(--amber-light); }
+
+  .batuan-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(245,239,224,0.15);
+  }
+
+  .tab-btn {
+    padding: 0.75rem 1.75rem;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(245,239,224,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--amber-light);
+    border-bottom-color: var(--amber-light);
+  }
+
+  .tab-btn:hover { color: var(--cream); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+  .batuan-visual {
+    position: relative;
+    height: 380px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .batuan-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+
+  .batuan-info p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(245,239,224,0.65);
+    margin-bottom: 1.5rem;
+  }
+
+  .contoh-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contoh-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.75rem 1rem;
+  }
+
+  .contoh-item strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--amber-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .contoh-item span {
+    font-size: 0.775rem;
+    color: rgba(245,239,224,0.5);
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    background: var(--amber);
+    color: var(--stone);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-text {
+    font-size: 0.85rem;
+    color: rgba(245,239,224,0.65);
+    line-height: 1.6;
+  }
+
+  /* SKALA MOHS */
+  .mohs-section { background: white; }
+
+  .mohs-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 900px;
+  }
+
+  .mohs-row {
+    display: grid;
+    grid-template-columns: 40px 160px 1fr 180px;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    transition: background 0.2s;
+  }
+  .mohs-row:hover { background: var(--cream-dark); }
+
+  .mohs-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .mohs-mineral {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--stone);
+  }
+
+  .mohs-bar-wrap {
+    height: 8px;
+    background: var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .mohs-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--amber-light), var(--amber));
+    transition: width 0.5s ease;
+  }
+
+  .mohs-example {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    text-align: right;
+    font-style: italic;
+  }
+
+  /* SIKLUS BATUAN */
+  .siklus-section { background: var(--cream-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--obsidian);
+    color: var(--cream);
+    padding: 3rem 5rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .nav-logo {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(245,239,224,0.45);
+    line-height: 1.7;
+    max-width: 320px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(245,239,224,0.4);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: rgba(245,239,224,0.6);
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--amber-light); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.775rem;
+    color: rgba(245,239,224,0.3);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .mineral-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; }
+    .hero-left { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .tab-panel.active { grid-template-columns: 1fr; }
+    .batuan-visual { display: none; }
+    .mohs-row { grid-template-columns: 36px 140px 1fr; }
+    .mohs-example { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Geo<span>logia</span></div>
+  <ul class="nav-links">
+    <li><a href="#mineral">Mineral</a></li>
+    <li><a href="#batuan">Batuan</a></li>
+    <li><a href="#mohs">Skala Mohs</a></li>
+    <li><a href="#siklus">Siklus Batuan</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-tag">Ilmu Geologi</div>
+    <h1>Mengenal <em>Mineral</em> & Batuan Bumi</h1>
+    <p>Dari kedalaman mantel bumi hingga permukaan—telusuri kekayaan geologi yang membentuk kerak bumi selama miliaran tahun. Temukan keindahan sains di balik setiap kristal dan batu.</p>
+    <div class="hero-cta">
+      <a href="#mineral" class="btn-primary">Jelajahi Mineral</a>
+      <a href="#batuan" class="btn-ghost">Lihat Batuan</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="crystal-viz" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#D4956A" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#2C2416" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7BAFC0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1A1A1F" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- bg -->
+      <rect width="600" height="800" fill="#1A1A1F"/>
+      <ellipse cx="300" cy="400" rx="280" ry="280" fill="url(#glow1)"/>
+      <ellipse cx="450" cy="200" rx="180" ry="180" fill="url(#glow2)"/>
+
+      <!-- large crystal cluster (quartz) -->
+      <g opacity="0.9">
+        <!-- main crystal -->
+        <polygon points="280,150 310,140 380,420 250,420" fill="#B87333" opacity="0.7"/>
+        <polygon points="280,150 310,140 310,420 280,420" fill="#D4956A" opacity="0.5"/>
+        <polygon points="280,150 260,165 250,420 280,420" fill="#8B5A2B" opacity="0.6"/>
+        <polygon points="280,150 310,140 325,130 305,155" fill="#E8C4A0" opacity="0.8"/>
+
+        <!-- second crystal -->
+        <polygon points="320,180 345,170 400,430 295,430" fill="#B87333" opacity="0.6"/>
+        <polygon points="320,180 345,170 345,430 320,430" fill="#D4956A" opacity="0.4"/>
+        <polygon points="345,170 325,130 330,175" fill="#E8C4A0" opacity="0.7"/>
+
+        <!-- third crystal (smaller) -->
+        <polygon points="240,220 260,210 300,430 230,430" fill="#8B5A2B" opacity="0.55"/>
+        <polygon points="240,220 260,210 260,430 240,430" fill="#C47B40" opacity="0.4"/>
+        <polygon points="240,220 225,235 230,430 240,430" fill="#6B4020" opacity="0.5"/>
+        <polygon points="240,220 260,210 265,195 248,215" fill="#E0B080" opacity="0.65"/>
+      </g>
+
+      <!-- crystal base/rock -->
+      <ellipse cx="300" cy="435" rx="120" ry="18" fill="#3D2810" opacity="0.8"/>
+      <rect x="180" y="430" width="240" height="60" rx="4" fill="#2C1E0C" opacity="0.9"/>
+
+      <!-- small floating crystals -->
+      <g opacity="0.75">
+        <polygon points="80,200 95,195 115,300 65,300" fill="#7BAFC0" opacity="0.6"/>
+        <polygon points="80,200 95,195 95,300 80,300" fill="#A0CDD8" opacity="0.4"/>
+        <polygon points="80,200 70,212 65,300 80,300" fill="#5A8E9E" opacity="0.5"/>
+        <polygon points="80,200 95,195 100,182 85,198" fill="#C5E0E8" opacity="0.7"/>
+      </g>
+
+      <!-- amethyst cluster top right -->
+      <g opacity="0.8">
+        <polygon points="450,80 470,72 500,200 425,200" fill="#7B5EA7" opacity="0.6"/>
+        <polygon points="450,80 470,72 470,200 450,200" fill="#9B7EC7" opacity="0.45"/>
+        <polygon points="450,80 435,92 425,200 450,200" fill="#5B3E87" opacity="0.55"/>
+        <polygon points="450,80 470,72 478,58 458,76" fill="#C5B0E0" opacity="0.7"/>
+
+        <polygon points="475,100 492,93 518,200 460,200" fill="#7B5EA7" opacity="0.5"/>
+        <polygon points="475,100 492,93 492,200 475,200" fill="#9B7EC7" opacity="0.35"/>
+        <polygon points="475,100 461,78 465,100" fill="#C5B0E0" opacity="0.65"/>
+      </g>
+
+      <!-- Scattered pebbles bottom -->
+      <ellipse cx="140" cy="580" rx="35" ry="20" fill="#4A3828" opacity="0.8"/>
+      <ellipse cx="200" cy="600" rx="28" ry="16" fill="#5C4535" opacity="0.7"/>
+      <ellipse cx="420" cy="590" rx="40" ry="22" fill="#3D2E20" opacity="0.8"/>
+      <ellipse cx="490" cy="610" rx="22" ry="12" fill="#6B5040" opacity="0.7"/>
+      <ellipse cx="340" cy="620" rx="50" ry="24" fill="#4D3A28" opacity="0.8"/>
+
+      <!-- mineral dust particles -->
+      <circle cx="150" cy="300" r="2" fill="#D4956A" opacity="0.6"/>
+      <circle cx="480" cy="320" r="2" fill="#9B7EC7" opacity="0.5"/>
+      <circle cx="200" cy="500" r="1.5" fill="#7BAFC0" opacity="0.6"/>
+      <circle cx="520" cy="450" r="2.5" fill="#D4956A" opacity="0.4"/>
+      <circle cx="100" cy="420" r="1.5" fill="#A0CDD8" opacity="0.5"/>
+      <circle cx="390" cy="270" r="2" fill="#9B7EC7" opacity="0.5"/>
+
+      <!-- label text -->
+      <text x="300" y="490" text-anchor="middle" fill="#D4956A" font-size="11" font-family="DM Sans, sans-serif" letter-spacing="3" opacity="0.6">KUARSA · AMETIS · FLUORIT</text>
+      <line x1="120" y1="491" x2="195" y2="491" stroke="#D4956A" stroke-width="0.5" opacity="0.3"/>
+      <line x1="405" y1="491" x2="480" y2="491" stroke="#D4956A" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">4.500+</span>
+    <span class="stat-label">Jenis Mineral Diketahui</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">3</span>
+    <span class="stat-label">Kelompok Utama Batuan</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">4.5 M</span>
+    <span class="stat-label">Tahun Usia Bumi</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">10</span>
+    <span class="stat-label">Skala Kekerasan Mohs</span>
+  </div>
+</div>
+
+<!-- MINERAL SECTION -->
+<section id="mineral">
+  <span class="section-tag">Mengenal Mineral</span>
+  <h2 class="section-title">Apa Itu Mineral?</h2>
+  <p class="section-intro">Mineral adalah zat padat anorganik alami dengan komposisi kimia tertentu dan struktur kristal yang beraturan. Mereka adalah blok penyusun batuan dan sangat penting bagi kehidupan dan industri manusia.</p>
+
+  <div class="mineral-grid">
+    <!-- Kuarsa -->
+    <div class="mineral-card" style="--card-accent:#B87333; --card-bg:#FFF3E0;">
+      <div class="mineral-icon">💎</div>
+      <div class="mineral-name">Kuarsa</div>
+      <div class="mineral-formula">SiO₂</div>
+      <p class="mineral-desc">Mineral paling melimpah di kerak bumi. Terdapat dalam berbagai warna mulai dari bening, ungu (ametis), merah muda (rose quartz), hingga hitam (morion). Digunakan dalam industri elektronik, optik, dan kaca.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 7</span>
+        <span class="prop-tag">Kilap: Kaca</span>
+        <span class="prop-tag">Trigonal</span>
+        <span class="prop-tag">Tidak berwarna–ungu</span>
+      </div>
+    </div>
+
+    <!-- Feldspar -->
+    <div class="mineral-card" style="--card-accent:#7BAFC0; --card-bg:#E8F5F8;">
+      <div class="mineral-icon">🪨</div>
+      <div class="mineral-name">Feldspar</div>
+      <div class="mineral-formula">KAlSi₃O₈</div>
+      <p class="mineral-desc">Kelompok mineral terbesar di kerak bumi, menyusun sekitar 60% kerak bumi. Feldspar hadir dalam granit, riolit, dan banyak batuan beku lainnya. Penting dalam industri keramik dan porselen.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 6–6.5</span>
+        <span class="prop-tag">Kilap: Mutiara</span>
+        <span class="prop-tag">Monoklin</span>
+        <span class="prop-tag">Putih–merah muda</span>
+      </div>
+    </div>
+
+    <!-- Kalsit -->
+    <div class="mineral-card" style="--card-accent:#6B4C2A; --card-bg:#F5EDE0;">
+      <div class="mineral-icon">🌿</div>
+      <div class="mineral-name">Kalsit</div>
+      <div class="mineral-formula">CaCO₃</div>
+      <p class="mineral-desc">Mineral karbonat utama penyusun batu gamping dan marmer. Sangat reaktif terhadap asam. Pembentuk utama gua karst dan stalaktit-stalagmit. Banyak digunakan sebagai bahan bangunan dan semen.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 3</span>
+        <span class="prop-tag">Kilap: Kaca–Lilin</span>
+        <span class="prop-tag">Trigonal</span>
+        <span class="prop-tag">Tidak berwarna–putih</span>
+      </div>
+    </div>
+
+    <!-- Mika -->
+    <div class="mineral-card" style="--card-accent:#8C8C8C; --card-bg:#F0F0F0;">
+      <div class="mineral-icon">✨</div>
+      <div class="mineral-name">Mika</div>
+      <div class="mineral-formula">KAl₂(AlSi₃O₁₀)(OH)₂</div>
+      <p class="mineral-desc">Mineral filosilika dengan belahan sempurna menjadi lembaran tipis dan fleksibel. Muskovit (putih) dan biotit (hitam) adalah dua jenis umum. Dulu digunakan sebagai kaca jendela, kini penting dalam elektronik.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 2–3</span>
+        <span class="prop-tag">Kilap: Mutiara</span>
+        <span class="prop-tag">Monoklin</span>
+        <span class="prop-tag">Transparan</span>
+      </div>
+    </div>
+
+    <!-- Magnetit -->
+    <div class="mineral-card" style="--card-accent:#3D4A5C; --card-bg:#E8ECF0;">
+      <div class="mineral-icon">🧲</div>
+      <div class="mineral-name">Magnetit</div>
+      <div class="mineral-formula">Fe₃O₄</div>
+      <p class="mineral-desc">Mineral oksida besi bersifat magnetik alami—satu-satunya mineral yang dapat menarik jarum kompas. Merupakan bijih besi penting dan terdapat dalam batuan beku, metamorf, serta sedimen. Warnanya hitam mengkilap.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 5.5–6.5</span>
+        <span class="prop-tag">Kilap: Logam</span>
+        <span class="prop-tag">Isometrik</span>
+        <span class="prop-tag">Hitam</span>
+      </div>
+    </div>
+
+    <!-- Olivin -->
+    <div class="mineral-card" style="--card-accent:#3B6D11; --card-bg:#EDF5E0;">
+      <div class="mineral-icon">🫒</div>
+      <div class="mineral-name">Olivin</div>
+      <div class="mineral-formula">(Mg,Fe)₂SiO₄</div>
+      <p class="mineral-desc">Mineral utama penyusun mantel atas bumi dan batuan ultramafik. Berwarna hijau zaitun khas. Varietas permata dari olivin disebut peridot. Mudah lapuk di permukaan bumi menjadi mineral serpentin.</p>
+      <div class="mineral-props">
+        <span class="prop-tag">Kekerasan: 6.5–7</span>
+        <span class="prop-tag">Kilap: Kaca</span>
+        <span class="prop-tag">Ortorombik</span>
+        <span class="prop-tag">Hijau–kuning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BATUAN SECTION -->
+<section id="batuan" class="batuan-section" style="padding: 6rem 5rem;">
+  <span class="section-tag">Tiga Kelompok Utama</span>
+  <h2 class="section-title">Jenis-Jenis Batuan</h2>
+  <p class="section-intro">Batuan diklasifikasikan berdasarkan proses pembentukannya menjadi tiga kelompok besar: batuan beku, sedimen, dan metamorf—masing-masing dengan karakteristik unik.</p>
+
+  <div class="batuan-tabs">
+    <button class="tab-btn active" onclick="showTab('beku')">Batuan Beku</button>
+    <button class="tab-btn" onclick="showTab('sedimen')">Batuan Sedimen</button>
+    <button class="tab-btn" onclick="showTab('metamorf')">Batuan Metamorf</button>
+  </div>
+
+  <!-- Tab: Beku -->
+  <div class="tab-panel active" id="tab-beku">
+    <div class="batuan-visual">
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <rect width="400" height="340" fill="#1A1209"/>
+        <!-- lava flow -->
+        <path d="M0,200 Q100,140 200,180 Q300,220 400,160 L400,340 L0,340Z" fill="#4A2810" opacity="0.9"/>
+        <path d="M0,220 Q80,170 180,200 Q280,235 400,185 L400,340 L0,340Z" fill="#3D2010"/>
+        <!-- magma glow -->
+        <ellipse cx="200" cy="280" rx="180" ry="60" fill="#B84010" opacity="0.3"/>
+        <ellipse cx="200" cy="300" rx="140" ry="40" fill="#E06020" opacity="0.2"/>
+        <!-- rock texture -->
+        <circle cx="80" cy="260" r="30" fill="#3A2818" opacity="0.8"/>
+        <circle cx="200" cy="280" r="45" fill="#4A3020" opacity="0.8"/>
+        <circle cx="330" cy="255" r="28" fill="#3A2818" opacity="0.8"/>
+        <circle cx="150" cy="300" r="22" fill="#5A3828" opacity="0.7"/>
+        <circle cx="290" cy="300" r="20" fill="#4A3020" opacity="0.7"/>
+        <!-- crystals forming -->
+        <polygon points="200,160 215,155 240,220 185,220" fill="#B87333" opacity="0.5"/>
+        <polygon points="200,160 215,155 215,220 200,220" fill="#D4956A" opacity="0.35"/>
+        <polygon points="200,160 188,170 185,220 200,220" fill="#8B5A2B" opacity="0.45"/>
+        <!-- labels -->
+        <text x="200" y="60" text-anchor="middle" fill="#D4956A" font-size="12" font-family="Playfair Display, serif" font-style="italic" opacity="0.8">Magma mendingin → kristal terbentuk</text>
+        <text x="200" y="85" text-anchor="middle" fill="#8B6040" font-size="10" font-family="DM Sans, sans-serif" letter-spacing="2" opacity="0.6">BATUAN BEKU</text>
+        <line x1="100" y1="70" x2="300" y2="70" stroke="#D4956A" stroke-width="0.5" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="batuan-info">
+      <h3>Batuan Beku (Igneous Rock)</h3>
+      <p>Terbentuk dari pembekuan magma atau lava. Dibagi menjadi batuan beku dalam (intrusif) yang membeku di bawah permukaan bumi dan batuan beku luar (ekstrusif) yang membeku di permukaan. Ukuran kristal tergantung kecepatan pendinginan—makin lambat makin besar.</p>
+      <div class="contoh-list">
+        <div class="contoh-item">
+          <strong>Granit</strong>
+          <span>Intrusif, kristal kasar, kaya kuarsa & feldspar</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Basalt</strong>
+          <span>Ekstrusif, kristal halus, batuan lantai samudra</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Obsidian</strong>
+          <span>Kaca vulkanik, pendinginan sangat cepat</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Andesit</strong>
+          <span>Umum di zona subduksi Indonesia</span>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Magma terbentuk di mantel atau kerak bumi akibat tekanan dan panas ekstrem</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Magma bergerak ke atas melalui rekahan kerak bumi</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Mendingin dan mengeras—di dalam bumi (intrusif) atau di permukaan (ekstrusif)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Sedimen -->
+  <div class="tab-panel" id="tab-sedimen">
+    <div class="batuan-visual">
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <rect width="400" height="340" fill="#1A1209"/>
+        <!-- sediment layers -->
+        <rect x="0" y="60" width="400" height="45" fill="#6B5030" opacity="0.9"/>
+        <rect x="0" y="105" width="400" height="35" fill="#8B6A40" opacity="0.85"/>
+        <rect x="0" y="140" width="400" height="50" fill="#5A4020" opacity="0.9"/>
+        <rect x="0" y="190" width="400" height="40" fill="#7A5535" opacity="0.85"/>
+        <rect x="0" y="230" width="400" height="55" fill="#4A3015" opacity="0.9"/>
+        <rect x="0" y="285" width="400" height="55" fill="#3A2010" opacity="0.9"/>
+        <!-- layer labels -->
+        <text x="12" y="88" fill="#E8C898" font-size="9" font-family="DM Sans" opacity="0.7">LEMPUNG (Clay)</text>
+        <text x="12" y="128" fill="#F0D8A0" font-size="9" font-family="DM Sans" opacity="0.7">PASIR (Sand)</text>
+        <text x="12" y="170" fill="#C8A870" font-size="9" font-family="DM Sans" opacity="0.7">KERIKIL (Gravel)</text>
+        <text x="12" y="215" fill="#D8B880" font-size="9" font-family="DM Sans" opacity="0.7">BATUPASIR (Sandstone)</text>
+        <text x="12" y="258" fill="#B89060" font-size="9" font-family="DM Sans" opacity="0.7">BATUGAMPING (Limestone)</text>
+        <text x="12" y="310" fill="#A07850" font-size="9" font-family="DM Sans" opacity="0.7">SERPIH (Shale)</text>
+        <!-- water above -->
+        <rect x="0" y="0" width="400" height="60" fill="#1A3040" opacity="0.8"/>
+        <text x="200" y="35" text-anchor="middle" fill="#7BAFC0" font-size="10" font-family="DM Sans" opacity="0.6" letter-spacing="2">KOLOM AIR</text>
+        <!-- particles falling -->
+        <circle cx="120" cy="25" r="2" fill="#D4956A" opacity="0.6"/>
+        <circle cx="200" cy="40" r="1.5" fill="#C8B090" opacity="0.5"/>
+        <circle cx="280" cy="20" r="2" fill="#D4956A" opacity="0.55"/>
+        <circle cx="350" cy="35" r="1.5" fill="#C8B090" opacity="0.5"/>
+        <circle cx="60" cy="45" r="1" fill="#D4956A" opacity="0.4"/>
+        <!-- arrows showing compression -->
+        <line x1="380" y1="80" x2="380" y2="110" stroke="#D4956A" stroke-width="1" opacity="0.5" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+    <div class="batuan-info">
+      <h3>Batuan Sedimen (Sedimentary Rock)</h3>
+      <p>Terbentuk dari pengendapan dan pemadatan material seperti pasir, lumpur, kerikil, sisa organisme, atau endapan kimia. Menyusun sekitar 75% batuan yang tersingkap di permukaan bumi dan sering mengandung fosil.</p>
+      <div class="contoh-list">
+        <div class="contoh-item">
+          <strong>Batu Pasir</strong>
+          <span>Endapan pasir yang terkompaksi, berpori</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Batu Gamping</strong>
+          <span>Kaya kalsit, sering mengandung fosil</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Serpih (Shale)</strong>
+          <span>Endapan lempung berlapis tipis</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Konglomerat</strong>
+          <span>Fragmen batuan kasar yang terekat</span>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="process-step"><div class="step-num">1</div><div class="step-text">Pelapukan dan erosi menghasilkan sedimen dari batuan yang sudah ada</div></div>
+        <div class="process-step"><div class="step-num">2</div><div class="step-text">Sedimen diangkut air, angin, atau es, lalu mengendap di cekungan</div></div>
+        <div class="process-step"><div class="step-num">3</div><div class="step-text">Pemadatan (kompaksi) dan sementasi mengubah sedimen menjadi batuan keras</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Metamorf -->
+  <div class="tab-panel" id="tab-metamorf">
+    <div class="batuan-visual">
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <rect width="400" height="340" fill="#1A1209"/>
+        <!-- foliation bands -->
+        <path d="M-20,80 Q200,60 420,80" stroke="#7B5EA7" stroke-width="18" fill="none" opacity="0.4"/>
+        <path d="M-20,110 Q200,90 420,110" stroke="#5B3E87" stroke-width="14" fill="none" opacity="0.45"/>
+        <path d="M-20,140 Q200,125 420,145" stroke="#7B5EA7" stroke-width="12" fill="none" opacity="0.35"/>
+        <path d="M-20,165 Q200,150 420,170" stroke="#9B7EC7" stroke-width="10" fill="none" opacity="0.4"/>
+        <path d="M-20,190 Q200,175 420,195" stroke="#6B4EA0" stroke-width="16" fill="none" opacity="0.4"/>
+        <path d="M-20,220 Q200,205 420,225" stroke="#8B6EB0" stroke-width="12" fill="none" opacity="0.35"/>
+        <path d="M-20,248 Q200,235 420,252" stroke="#7B5EA7" stroke-width="14" fill="none" opacity="0.4"/>
+        <path d="M-20,275 Q200,262 420,278" stroke="#5B3E87" stroke-width="10" fill="none" opacity="0.45"/>
+        <path d="M-20,300 Q200,288 420,303" stroke="#9B7EC7" stroke-width="16" fill="none" opacity="0.35"/>
+        <!-- pressure arrows -->
+        <text x="200" y="40" text-anchor="middle" fill="#C5B0E0" font-size="11" font-family="DM Sans" opacity="0.7">TEKANAN + PANAS → FOLIASI</text>
+        <!-- sparkle/heat points -->
+        <circle cx="100" cy="180" r="3" fill="#E0A020" opacity="0.5"/>
+        <circle cx="250" cy="140" r="2.5" fill="#E0A020" opacity="0.4"/>
+        <circle cx="330" cy="210" r="3" fill="#E0A020" opacity="0.45"/>
+        <circle cx="160" cy="260" r="2" fill="#E0A020" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="batuan-info">
+      <h3>Batuan Metamorf (Metamorphic Rock)</h3>
+      <p>Terbentuk dari batuan yang sudah ada (beku, sedimen, atau metamorf lain) yang mengalami perubahan akibat tekanan tinggi dan/atau suhu tinggi di dalam bumi, tanpa melalui fase cair. Proses ini disebut metamorfisme.</p>
+      <div class="contoh-list">
+        <div class="contoh-item">
+          <strong>Marmer</strong>
+          <span>Dari batu gamping, dipakai bahan bangunan</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Kuarsit</strong>
+          <span>Dari batu pasir, sangat keras & tahan lama</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Sekis (Schist)</strong>
+          <span>Berfoliasi kuat, mengandung mika besar</span>
+        </div>
+        <div class="contoh-item">
+          <strong>Gneis</strong>
+          <span>Berfoliasi banding, terbentuk pada metamorf tinggi</span>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="process-step"><div class="step-num">1</div><div class="step-text">Batuan asal terkubur dalam di bawah kerak bumi atau terkena intrusi magma</div></div>
+        <div class="process-step"><div class="step-num">2</div><div class="step-text">Suhu dan tekanan menyebabkan rekristalisasi mineral tanpa meleleh</div></div>
+        <div class="process-step"><div class="step-num">3</div><div class="step-text">Batuan baru terbentuk dengan tekstur dan komposisi mineral yang berbeda</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKALA MOHS -->
+<section id="mohs" class="mohs-section">
+  <span class="section-tag">Sifat Fisik Mineral</span>
+  <h2 class="section-title">Skala Kekerasan Mohs</h2>
+  <p class="section-intro">Dikembangkan oleh Friedrich Mohs pada 1812, skala ini mengukur resistansi mineral terhadap goresan. Intan (10) dapat menggores semua mineral di bawahnya, tapi tak ada yang bisa menggoresnya.</p>
+
+  <div class="mohs-scale">
+    <div class="mohs-row">
+      <div class="mohs-num">1</div>
+      <div class="mohs-mineral">Talk</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:10%"></div></div>
+      <div class="mohs-example">Bisa digores kuku jari</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">2</div>
+      <div class="mohs-mineral">Gipsum</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:20%"></div></div>
+      <div class="mohs-example">Hampir sama dengan kuku jari</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">3</div>
+      <div class="mohs-mineral">Kalsit</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:30%"></div></div>
+      <div class="mohs-example">Digores koin tembaga</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">4</div>
+      <div class="mohs-mineral">Fluorit</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:40%"></div></div>
+      <div class="mohs-example">Mudah digores pisau baja</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">5</div>
+      <div class="mohs-mineral">Apatit</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:50%"></div></div>
+      <div class="mohs-example">Digores pisau baja (sulit)</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">6</div>
+      <div class="mohs-mineral">Ortoklas (Feldspar)</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:60%"></div></div>
+      <div class="mohs-example">Bisa menggores kaca</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">7</div>
+      <div class="mohs-mineral">Kuarsa</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:70%"></div></div>
+      <div class="mohs-example">Menggores baja dengan mudah</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">8</div>
+      <div class="mohs-mineral">Topaz</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:80%"></div></div>
+      <div class="mohs-example">Menggores kuarsa</div>
+    </div>
+    <div class="mohs-row">
+      <div class="mohs-num">9</div>
+      <div class="mohs-mineral">Korundum (Rubi, Safir)</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:90%"></div></div>
+      <div class="mohs-example">Digunakan sebagai ampelas industri</div>
+    </div>
+    <div class="mohs-row" style="background:#2C2416; border-color:#B87333;">
+      <div class="mohs-num" style="color:#FFD700;">10</div>
+      <div class="mohs-mineral" style="color:#F5EFE0; font-weight:600;">Intan (Diamond)</div>
+      <div class="mohs-bar-wrap"><div class="mohs-bar" style="width:100%; background:linear-gradient(90deg,#B8D4E8,#E8F0F8,#B87333);"></div></div>
+      <div class="mohs-example" style="color:#B87333; font-weight:500;">Mineral paling keras di alam</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIKLUS BATUAN -->
+<section id="siklus" class="siklus-section">
+  <span class="section-tag">Proses Geologi</span>
+  <h2 class="section-title">Siklus Batuan</h2>
+  <p class="section-intro">Batuan tidak pernah benar-benar "mati"—mereka terus bertransformasi melalui siklus geologi yang berlangsung jutaan tahun. Setiap jenis batuan dapat berubah menjadi jenis lain melalui proses alamiah.</p>
+
+  <svg viewBox="0 0 860 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#B87333" opacity="0.8"/>
+      </marker>
+    </defs>
+
+    <!-- background subtle texture -->
+    <rect width="860" height="520" fill="transparent"/>
+
+    <!-- NODE: Magma (center-bottom) -->
+    <ellipse cx="430" cy="430" rx="90" ry="40" fill="#4A2010" stroke="#B87333" stroke-width="1.5"/>
+    <text x="430" y="425" text-anchor="middle" fill="#D4956A" font-size="13" font-family="Playfair Display, serif" font-weight="700">Magma</text>
+    <text x="430" y="442" text-anchor="middle" fill="#B87333" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="1.5">LELEHAN BATUAN</text>
+
+    <!-- NODE: Batuan Beku (top-left) -->
+    <rect x="60" y="100" width="160" height="60" rx="4" fill="#3D2818" stroke="#B87333" stroke-width="1.5"/>
+    <text x="140" y="127" text-anchor="middle" fill="#E8C898" font-size="13" font-family="Playfair Display, serif" font-weight="700">Batuan Beku</text>
+    <text x="140" y="146" text-anchor="middle" fill="#B87333" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="1.5">IGNEOUS ROCK</text>
+
+    <!-- NODE: Batuan Sedimen (top-right) -->
+    <rect x="640" y="100" width="160" height="60" rx="4" fill="#3D3020" stroke="#8B6A40" stroke-width="1.5"/>
+    <text x="720" y="127" text-anchor="middle" fill="#E8D898" font-size="13" font-family="Playfair Display, serif" font-weight="700">Batuan Sedimen</text>
+    <text x="720" y="146" text-anchor="middle" fill="#8B6A40" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="1.5">SEDIMENTARY ROCK</text>
+
+    <!-- NODE: Batuan Metamorf (center) -->
+    <rect x="340" y="220" width="180" height="60" rx="4" fill="#2A2040" stroke="#7B5EA7" stroke-width="1.5"/>
+    <text x="430" y="247" text-anchor="middle" fill="#C5B0E0" font-size="13" font-family="Playfair Display, serif" font-weight="700">Batuan Metamorf</text>
+    <text x="430" y="266" text-anchor="middle" fill="#7B5EA7" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="1.5">METAMORPHIC ROCK</text>
+
+    <!-- NODE: Sedimen (top-center) -->
+    <rect x="325" y="40" width="210" height="50" rx="4" fill="#35280A" stroke="#8B6A40" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="430" y="65" text-anchor="middle" fill="#C8A870" font-size="12" font-family="DM Sans, sans-serif" font-weight="500">Sedimen & Endapan</text>
+    <text x="430" y="82" text-anchor="middle" fill="#8B6A40" font-size="9" font-family="DM Sans, sans-serif" letter-spacing="1.5">SEDIMENTS</text>
+
+    <!-- ARROWS with labels -->
+    <!-- Magma → Batuan Beku (pembekuan) -->
+    <path d="M350,415 Q200,380 220,165" stroke="#B87333" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="240" y="305" fill="#B87333" font-size="10" font-family="DM Sans" transform="rotate(-68,240,305)" opacity="0.9">Pembekuan</text>
+
+    <!-- Batuan Beku → Sedimen (pelapukan & erosi) -->
+    <path d="M220,120 Q330,90 325,68" stroke="#8B6A40" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="255" y="90" fill="#8B6A40" font-size="9" font-family="DM Sans" opacity="0.9">Pelapukan & Erosi</text>
+
+    <!-- Sedimen → Batuan Sedimen (pengendapan & diagenesis) -->
+    <path d="M535,65 Q640,90 640,100" stroke="#8B6A40" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="575" y="88" fill="#8B6A40" font-size="9" font-family="DM Sans" opacity="0.9">Diagenesis</text>
+
+    <!-- Batuan Sedimen → Batuan Metamorf (metamorfisme) -->
+    <path d="M640,160 Q580,210 520,240" stroke="#7B5EA7" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="598" y="205" fill="#7B5EA7" font-size="9" font-family="DM Sans" transform="rotate(-35,598,205)" opacity="0.9">Metamorfisme</text>
+
+    <!-- Batuan Beku → Batuan Metamorf (metamorfisme) -->
+    <path d="M220,155 Q290,195 340,240" stroke="#7B5EA7" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="262" y="210" fill="#7B5EA7" font-size="9" font-family="DM Sans" transform="rotate(40,262,210)" opacity="0.9">Metamorfisme</text>
+
+    <!-- Batuan Metamorf → Magma (peleburan) -->
+    <path d="M430,280 L430,390" stroke="#E04010" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.8"/>
+    <text x="438" y="340" fill="#E04010" font-size="10" font-family="DM Sans" opacity="0.9">Peleburan</text>
+
+    <!-- Batuan Sedimen → Sedimen (pelapukan) -->
+    <path d="M720,100 Q680,65 535,58" stroke="#8B6A40" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.6" stroke-dasharray="5,3"/>
+    <text x="635" y="65" fill="#8B6A40" font-size="9" font-family="DM Sans" opacity="0.7">Pelapukan</text>
+
+    <!-- Batuan Metamorf → Sedimen (pelapukan) -->
+    <path d="M430,220 Q430,100 535,65" stroke="#8B6A40" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.6" stroke-dasharray="5,3"/>
+
+    <!-- Magma → Batuan Sedimen (via volcanic eruption) -->
+    <path d="M510,415 Q650,370 640,165" stroke="#B87333" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)" opacity="0.6" stroke-dasharray="4,3"/>
+    <text x="660" y="300" fill="#B87333" font-size="10" font-family="DM Sans" transform="rotate(75,660,300)" opacity="0.7">Pembekuan</text>
+  </svg>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Geo<span>logia</span></span>
+      <p>Portal edukasi geologi berbahasa Indonesia. Mendekatkan ilmu bumi kepada pelajar, mahasiswa, dan siapa pun yang penasaran dengan planet kita.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Topik</h4>
+      <ul>
+        <li><a href="#mineral">Mineral</a></li>
+        <li><a href="#batuan">Batuan Beku</a></li>
+        <li><a href="#batuan">Batuan Sedimen</a></li>
+        <li><a href="#batuan">Batuan Metamorf</a></li>
+        <li><a href="#mohs">Skala Mohs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sumber Belajar</h4>
+      <ul>
+        <li><a href="#">Glosarium Geologi</a></li>
+        <li><a href="#">Peta Geologi Indonesia</a></li>
+        <li><a href="#">Volkanologi Nusantara</a></li>
+        <li><a href="#">Tentang Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Geologia · Edukasi Ilmu Kebumian</span>
+    <span>Dibuat dengan ❤ untuk Geosains Indonesia</span>
+  </div>
+</footer>
+
+<script>
+  function showTab(tabName) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.mineral-card, .mohs-row, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
